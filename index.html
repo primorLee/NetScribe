@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write the Network, Not the Code: Vision-Language Models that Write Visual Manipulation Policies</title>
+<meta name="description" content="NetScribe is a vision-language model that takes a language instruction and a few scene images and writes, token by token, the weights of a closed-loop visual manipulation policy for a task it has never seen.">
+<meta property="og:title" content="NetScribe: Write the Network, Not the Code">
+<meta property="og:description" content="A vision-language model that writes the weights of a closed-loop manipulation policy for an unseen task, zero-shot.">
+<meta property="og:image" content="static/images/teaser.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --acc: #B4235A; --acc2: #F2A007; --navy: #1B2E52;
+    --ink: #1f2933; --muted: #5f6b7a; --line: #f0e1e7; --card: #FCF6F8; --ours: #F9EDF2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'Nunito', system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.65; font-size: 17px; }
+  a { color: var(--acc); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .narrow { max-width: 820px; margin: 0 auto; }
+  header { background: linear-gradient(180deg, var(--card) 0%, #fff 100%); border-bottom: 1px solid var(--line); padding: 50px 0 40px; text-align: center; }
+  .logo { height: 92px; margin-bottom: 16px; }
+  h1 { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--navy); font-size: 2.05rem; line-height: 1.3; margin: 0 auto 22px; max-width: 900px; letter-spacing: -0.01em; }
+  h1 .a2 { color: var(--acc2); } h1 .a1 { color: var(--acc); }
+  .authors { font-family: 'Montserrat', sans-serif; font-weight: 500; font-size: 1.02rem; color: var(--ink); margin: 0 auto 8px; max-width: 940px; }
+  .authors span { display: inline-block; margin: 0 8px; white-space: nowrap; }
+  .affils { color: var(--muted); font-size: 0.92rem; max-width: 940px; margin: 0 auto 6px; }
+  .affils span { display: inline-block; margin: 0 8px; white-space: nowrap; }
+  .notes { color: var(--muted); font-size: 0.88rem; margin-bottom: 26px; }
+  .notes span { margin: 0 10px; }
+  sup { font-size: 0.68em; }
+  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.92rem; padding: 9px 18px; border-radius: 999px; background: var(--navy); color: #fff; transition: background .15s; }
+  .btn:hover { background: var(--acc); text-decoration: none; }
+  .btn svg { width: 17px; height: 17px; fill: currentColor; }
+  .btn.soon { background: #c9d3e1; cursor: default; }
+  .btn.soon small { font-weight: 500; opacity: .9; }
+  section { padding: 46px 0 8px; }
+  h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--navy); font-size: 1.55rem; margin: 0 0 18px; text-align: center; }
+  h3 { font-family: 'Montserrat', sans-serif; font-weight: 600; color: var(--navy); font-size: 1.12rem; margin: 30px 0 10px; }
+  p { margin: 0 0 14px; }
+  .abstract { text-align: justify; hyphens: auto; }
+  figure { margin: 0 0 10px; }
+  figure img, figure video { width: 100%; display: block; border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 10px; line-height: 1.55; }
+  figcaption b { color: var(--ink); }
+  .teaser { padding-top: 34px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 6px 0 8px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 14px; text-align: center; }
+  .stat .num { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.8rem; color: var(--acc); line-height: 1.2; }
+  .stat:nth-child(2) .num, .stat:nth-child(4) .num { color: var(--acc2); }
+  .stat .lab { font-size: 0.86rem; color: var(--muted); line-height: 1.4; margin-top: 4px; }
+  .parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 4px 0 22px; }
+  .part { border-radius: 12px; padding: 14px 16px; border: 1px solid var(--line); background: #fff; }
+  .part b { font-family: 'Montserrat', sans-serif; display: block; margin-bottom: 4px; color: var(--acc); }
+  .part:nth-child(2) b { color: var(--acc2); } .part:nth-child(3) b { color: var(--navy); }
+  .part span { font-size: 0.93rem; color: var(--muted); }
+  .table-wrap { overflow-x: auto; margin: 4px 0 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 8px; text-align: center; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font-family: 'Montserrat', sans-serif; font-weight: 600; color: var(--navy); border-bottom: 2px solid var(--navy); font-size: 0.82rem; }
+  tbody tr { border-bottom: 1px solid var(--line); }
+  tr.ours { background: var(--ours); font-weight: 700; }
+  tr.ours td:first-child { color: var(--acc); }
+  tr.sep td { border-top: 1.5px solid #b8c4d6; }
+  tr.group td { font-style: italic; color: var(--muted); background: #fafbfc; }
+  td.avg, th.avg { border-left: 1px solid var(--line); }
+  td.us, th.us { background: var(--ours); font-weight: 700; }
+  .note { color: var(--muted); font-size: .9rem; }
+  .bib { position: relative; }
+  pre { background: #f4f6fa; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; font-size: 0.84rem; line-height: 1.55; overflow-x: auto; margin: 0; }
+  .copy { position: absolute; top: 10px; right: 10px; font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 600; border: 1px solid var(--line); background: #fff; color: var(--navy); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  .copy:hover { border-color: var(--acc); color: var(--acc); }
+  footer { margin-top: 54px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; text-align: center; }
+  @media (max-width: 760px) {
+    body { font-size: 16px; } h1 { font-size: 1.45rem; } .logo { height: 64px; }
+    .stats { grid-template-columns: repeat(2, 1fr); } .parts { grid-template-columns: 1fr; }
+  }
+  .parts.two { grid-template-columns: repeat(2, 1fr); }
+  .kicker { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.05rem; letter-spacing: .02em; margin-bottom: 6px; }
+  .kicker .a2 { color: var(--acc2); } .kicker .a1 { color: var(--acc); }
+  video { background: #000; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img class="logo" src="static/images/logo.png" alt="NetScribe logo">
+    <h1>Write the Network, Not the Code: Vision-Language Models that Write Visual Manipulation Policies</h1>
+    <div class="authors">
+      <span>Wenzhen Li<sup>1,2,*,†</sup></span><span>Haojian Huang<sup>3,*</sup></span><span>Xiaofang Wu<sup>4,*</sup></span><span>Chenxu Zhang<sup>5</sup></span><span>Yunlong Jia<sup>6</sup></span>
+      <span>Weitao Ma<sup>7</sup></span><span>Xinjie Zhi<sup>8</sup></span><span>Peiwen Wu<sup>8</sup></span><span>Ming Li<sup>9</sup></span><span>Dongfu Yin<sup>10,†</sup></span>
+    </div>
+    <div class="affils">
+      <span><sup>1</sup>University of Macau</span><span><sup>2</sup>Qwen Team, Alibaba Group</span><span><sup>3</sup>The University of Hong Kong</span><span><sup>4</sup>Hunan University</span><span><sup>5</sup>Imperial College London</span>
+      <span><sup>6</sup>University of Southern California</span><span><sup>7</sup>City University of Hong Kong (Dongguan)</span><span><sup>8</sup>Southern University of Science and Technology</span>
+      <span><sup>9</sup>The Hong Kong University of Science and Technology</span><span><sup>10</sup>Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ)</span>
+    </div>
+    <div class="notes"><span><sup>*</sup>Equal contribution</span><span><sup>†</sup>Corresponding author</span><span>Project lead: Wenzhen Li</span></div>
+    <div class="buttons">
+      <span class="btn soon" title="The arXiv link will be added once the paper is announced"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v2H8zm0 4h8v2H8z"/></svg>arXiv <small>(soon)</small></span>
+      <a class="btn" href="https://github.com/primorLee/NetScribe"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+      <a class="btn" href="https://huggingface.co/wenqqqq/NetScribe"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zm0 2.3 6.7 3.7L12 11.7 5.3 8zM5 9.7l6 3.3v6.7l-6-3.3zm8 10V13l6-3.3v6.7z"/></svg>Weights</a>
+      <a class="btn" href="https://huggingface.co/datasets/wenqqqq/NetScribe"><svg viewBox="0 0 24 24"><path d="M12 2C7 2 3 3.8 3 6v12c0 2.2 4 4 9 4s9-1.8 9-4V6c0-2.2-4-4-9-4zm0 2c4.4 0 7 1.4 7 2s-2.6 2-7 2-7-1.4-7-2 2.6-2 7-2zm7 14c0 .6-2.6 2-7 2s-7-1.4-7-2v-2.4c1.6.9 4.2 1.4 7 1.4s5.4-.5 7-1.4zm0-5c0 .6-2.6 2-7 2s-7-1.4-7-2v-2.4c1.6.9 4.2 1.4 7 1.4s5.4-.5 7-1.4z"/></svg>Data</a>
+      <a class="btn" href="#video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="teaser">
+    <figure>
+      <img src="static/images/teaser.jpg" alt="NetScribe writes policy networks for manipulation tasks it has never seen">
+      <figcaption><b>NetScribe writes policy networks for manipulation tasks it has never seen.</b> <i>Left:</i> seen (training) tasks from three benchmarks. <i>Center:</i> inference on an unseen task. From a language instruction and scene images alone, the vision-language model writes a sequence of weight tokens; decoded and added to a base network shared by all tasks, they form the written network, which controls the robot in closed loop, zero-shot. <i>Right:</i> unseen (held-out) tasks. <i>Bottom left:</i> the average success rate on unseen tasks scales with the number of expert networks used for training. <i>Bottom right:</i> zero-shot success rate on the unseen tasks of all three benchmarks. All thumbnails are simulator frames.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="stats">
+      <div class="stat"><div class="num">93.2%</div><div class="lab">success of written networks on seen tasks</div></div>
+      <div class="stat"><div class="num">29.2%</div><div class="lab">zero-shot success on unseen tasks (&pi;<sub>0.5</sub> fine-tuned: 18.4%)</div></div>
+      <div class="stat"><div class="num">+30</div><div class="lab">points over code-writing LLMs on dynamic and fine-grained manipulation</div></div>
+      <div class="stat"><div class="num">3</div><div class="lab">benchmarks: Meta-World, ManiSkill3 and RoboDojo</div></div>
+    </div>
+  </section>
+
+  <section class="narrow">
+    <h2>Abstract</h2>
+    <div class="abstract">
+      <p>Large language models (LLMs) can now control robots without task-specific training: given a language instruction, they either generate a program for the task or directly output end-effector poses. Both approaches work well for static pick-and-place, but they struggle on dynamic and fine-grained manipulation, where the robot must react to visual observations at every control step: a generated program commits to its motions before execution, and an LLM is too slow to be queried at control frequency. Learned visuomotor policies provide this closed-loop control, but they generalize poorly: every new task or scene requires retraining. We ask whether a language model can instead write the network itself. We present NetScribe, a vision-language model (VLM) that takes a language instruction and a few scene images and writes, token by token, a small set of weights; added to a base network shared by all tasks, these weights yield a policy for the new task, which runs in closed loop without further training. Two designs make this learnable. First, a writable policy format, in which all tasks share one network on top of a frozen visual encoder and differ only in this small set of weights. Second, supervision from networks rather than trajectories: for each training task, an automatic factory starts from a scripted controller that a frontier LLM writes and refines over several rounds, distills it into a state-based policy with DAgger, fine-tunes that policy with PPO, and distills the result into a vision-based expert network in the writable format. On Meta-World, ManiSkill3 and RoboDojo, written networks achieve a success rate of 93.2% on seen tasks and, zero-shot, 29.2% on unseen tasks, whereas &pi;<sub>0.5</sub> fine-tuned on the same training tasks achieves 18.4% and a frontier LLM that directly controls the end effector achieves 25.5%. Compared with LLMs that generate code from the same visual observations, written networks are more than 30 points better on dynamic and fine-grained manipulation. Performance scales with the expert library: the success rate on unseen tasks keeps increasing as the number of expert networks grows.</p>
+    </div>
+  </section>
+
+  <section id="video">
+    <h2>Video</h2>
+    <figure>
+      <video controls preload="metadata" playsinline poster="static/images/teaser.jpg">
+        <source src="static/videos/netscribe_video.mp4" type="video/mp4">
+      </video>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Method</h2>
+    <div class="parts two">
+      <div class="part"><b>A writable policy format</b><span>All tasks share one network on top of a frozen visual encoder and differ only in a small low-rank task delta, so a new policy is a short sequence of weight tokens that a vision-language model can write.</span></div>
+      <div class="part"><b>Supervision from networks</b><span>For each training task, an automatic factory turns a scripted controller written by a frontier LLM into a state-based expert (DAgger, then PPO) and distills it into a vision-based expert network in the writable format; these networks are the writer's labels.</span></div>
+    </div>
+    <figure>
+      <img src="static/images/method.jpg" alt="Overview of NetScribe">
+      <figcaption><b>Overview of NetScribe.</b> <i>Left: training.</i> The expert network factory (bottom) turns each simulated training task into expert networks: a scripted controller written by a frontier LLM is distilled into a state-based expert with DAgger, fine-tuned with PPO, and distilled into a vision-based expert. Every expert is parameterized in the writable format, a shared base plus a low-rank task delta. The writer, a vision-language model with LoRA, takes the language instruction and scene images and writes the network as a sequence of weight tokens; it is trained with a next-token loss on the tokens of the expert's task delta. <i>Right: an unseen task.</i> The trained writer is queried once; the written weight tokens are decoded into a delta, which is added to the shared base, and the resulting network controls the robot in closed loop, mapping observations to actions at every step. All scenes are simulator frames.</figcaption>
+    </figure>
+  </section>
+
+  <section class="narrow" id="bibtex">
+    <h2>BibTeX</h2>
+    <div class="bib">
+      <button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('bibtext').innerText).then(()=>{this.textContent='Copied';setTimeout(()=>this.textContent='Copy',1500)})">Copy</button>
+<pre id="bibtext">@article{li2026netscribe,
+  title   = {Write the Network, Not the Code: Vision-Language Models
+             that Write Visual Manipulation Policies},
+  author  = {Li, Wenzhen and Huang, Haojian and Wu, Xiaofang and Zhang, Chenxu
+             and Jia, Yunlong and Ma, Weitao and Zhi, Xinjie and Wu, Peiwen
+             and Li, Ming and Yin, Dongfu},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 the NetScribe authors.</div>
+</footer>
+
+</body>
+</html>
