@@ -40,7 +40,8 @@ RoboDojo, written networks reach 93.2% success on seen tasks and 29.2% zero-shot
 - [x] Project page
 - [ ] arXiv paper
 - [ ] Writer and expert-factory code
-- [ ] Writer weights and the expert network library
+- [x] State expert networks, 3,791 so far ([Hugging Face](https://huggingface.co/wenqqqq/NetScribe/tree/main/experts/state))
+- [ ] Vision-based expert networks and writer weights
 - [ ] Data
 
 ## Citation
