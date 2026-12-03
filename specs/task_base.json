@@ -1,0 +1,11 @@
+{
+  "PickCube-v1": "Pick up the cube and move it to a goal position in the air. The goal position is not visible in the cameras; it is given as 3 extra task-input numbers.",
+  "PushCube-v1": "Push the cube across the table with the gripper until the cube lies inside the goal region marked on the table.",
+  "PullCube-v1": "Pull the cube across the table towards the robot until the cube lies inside the goal region marked on the table.",
+  "PokeCube-v1": "Grasp the peg and use it to poke the cube across the table until the cube reaches the goal region, with the peg head touching the cube.",
+  "PlaceSphere-v1": "Pick up the small sphere and place it into the shallow bin on the table.",
+  "StackCube-v1": "Pick up the red cube and place it on top of the green cube, leaving it stably stacked.",
+  "LiftPegUpright-v1": "A peg lies flat on the table. Lift it and stand it upright on the table so that its long axis is vertical.",
+  "PullCubeTool-v1": "A cube lies out of the robot's reach. Grasp the L-shaped tool and use its hook to drag the cube towards the robot until it is within reach.",
+  "PegInsertionSide-v1": "Grasp the peg lying on the table and insert its end sideways into the hole of the box until it is inserted deep enough."
+}

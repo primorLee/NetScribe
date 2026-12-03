@@ -1,0 +1,19 @@
+# Core (writable format, ManiSkill3 factory, DINOv2 features). Derived from the imports of kmn/ and scripts/; versions are not pinned.
+torch
+numpy
+gymnasium
+mani-skill          # ManiSkill3 (imports mani_skill, sapien)
+transformers        # DINOv2 encoder (kmn/dino.py)
+transforms3d        # kmn/dynamic_envs*.py, kmn/vision.py
+h5py                # kmn/data.py, kmn/libero.py
+tensorboard         # torch.utils.tensorboard in the DAgger / distillation scripts
+
+# Optional, per simulator (install only what you use):
+# metaworld          # Meta-World v3: kmn/mw.py, kmn/cpu_envs.py, scripts/mw_state_dagger.py
+# mujoco             # Meta-World / robosuite rendering
+# robosuite          # kmn/cpu_envs.py, kmn/cpu_vision_envs.py
+# gymnasium-robotics # kmn/cpu_envs.py
+# dm_control         # kmn/cpu_envs.py
+# Isaac Lab stack (isaaclab, isaaclab_tasks, isaaclab_rl, rsl-rl-lib, Isaac Sim: omni, pxr) -- install with Isaac Lab's own guide;
+#   scripts/train_state_ppo_isaac.py and scripts/distill_vision_isaac.py also need packaging, opencv-python, imageio, pillow
+# RoboDojo (kmn/robodojo/) -- install with the benchmark's own guide (runs on Isaac Lab)

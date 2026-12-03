@@ -1,0 +1,15 @@
+{
+ "ms__PushCube-v1": "A simple task where the objective is to push and move a cube to a goal region in front of it.",
+ "ms__PullCube-v1": "A simple task where the objective is to pull a cube onto a target.",
+ "ms__PickCube-v1": "A simple task where the objective is to grasp a red cube with the Panda robot and move it to a target goal position.",
+ "ms__PokeCube-v1": "A simple task where the objective is to poke a red cube with a peg and push it to a target goal position.",
+ "ms__StackCube-v1": "The goal is to pick up a red cube and stack it on top of a green cube and let go of the cube without it falling.",
+ "ms__PlaceSphere-v1": "Place the sphere into the shallow bin.",
+ "ms__LiftPegUpright-v1": "A simple task where the objective is to move a peg laying on the table to any upright position on the table.",
+ "ms__PullCubeTool-v1": "Given an L-shaped tool that is within the reach of the robot, leverage the tool to pull a cube that is out of its reach.",
+ "ms__PegInsertionSide-v1": "Pick up an orange-white peg and insert the orange end into the box with a hole in it.",
+ "ms__PlugCharger-v1": "Pick up the charger and plug it into the receptacle.",
+ "ms__RollBall-v1": "A simple task where the objective is to push and roll a ball to a goal region at the other end of the table.",
+ "ms__StackPyramid-v1": "The goal is to pick up a red cube, place it next to the green cube, and stack the blue cube on top of the red and green cube without it falling off.",
+ "ms__AssemblingKits-v1": "The robot must pick up one of the misplaced shapes on the board/kit and insert it into the correct empty slot."
+}
