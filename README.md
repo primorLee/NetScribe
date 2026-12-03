@@ -5,15 +5,15 @@
 <h2 align="center">Write the Network, Not the Code: Vision-Language Models that Write Visual Manipulation Policies</h2>
 
 <p align="center">
-  Wenzhen Li<sup>1,2,*,†</sup> · Haojian Huang<sup>3,*</sup> · Xiaofang Wu<sup>4,*</sup> · Chenxu Zhang<sup>5</sup> · Yunlong Jia<sup>6</sup> ·
-  Weitao Ma<sup>7</sup> · Xinjie Zhi<sup>8</sup> · Peiwen Wu<sup>8</sup> · Ming Li<sup>9</sup> · Dongfu Yin<sup>10,†</sup>
+  Wenzhen Li<sup>1,2,*,†</sup> · Haojian Huang<sup>3,4,*</sup> · Xiaofang Wu<sup>5,*</sup> · Chenxu Zhang<sup>6</sup> · Yunlong Jia<sup>7</sup> ·
+  Weitao Ma<sup>8</sup> · Xinjie Zhi<sup>9</sup> · Peiwen Wu<sup>9</sup> · Ming Li<sup>10</sup> · Dongfu Yin<sup>11,†</sup>
 </p>
 
 <p align="center">
-  <sup>1</sup>University of Macau · <sup>2</sup>Qwen Team, Alibaba Group · <sup>3</sup>The University of Hong Kong · <sup>4</sup>Hunan University ·
-  <sup>5</sup>Imperial College London · <sup>6</sup>University of Southern California · <sup>7</sup>City University of Hong Kong (Dongguan) ·
-  <sup>8</sup>Southern University of Science and Technology · <sup>9</sup>The Hong Kong University of Science and Technology ·
-  <sup>10</sup>Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ)
+  <sup>1</sup>University of Macau · <sup>2</sup>Qwen Team, Alibaba Group · <sup>3</sup>The University of Hong Kong · <sup>4</sup>The Hong Kong University of Science and Technology (Guangzhou) · <sup>5</sup>Hunan University ·
+  <sup>6</sup>Imperial College London · <sup>7</sup>University of Southern California · <sup>8</sup>City University of Hong Kong (Dongguan) ·
+  <sup>9</sup>Southern University of Science and Technology · <sup>10</sup>The Hong Kong University of Science and Technology ·
+  <sup>11</sup>Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ)
   <br>
   <sup>*</sup>Equal contribution · <sup>†</sup>Corresponding author · Project lead: Wenzhen Li
 </p>
