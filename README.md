@@ -41,7 +41,7 @@ RoboDojo, written networks reach 93.2% success on seen tasks and 29.2% zero-shot
 - [ ] arXiv paper
 - [x] Expert-network factory and writable-format code (this repository)
 - [ ] Writer code
-- [x] State expert networks, 3,791 so far ([Hugging Face](https://huggingface.co/wenqqqq/NetScribe/tree/main/experts/state))
+- [x] State expert networks, one per task, 177 tasks ([Hugging Face](https://huggingface.co/wenqqqq/NetScribe/tree/main/experts/state))
 - [ ] Vision-based expert networks and writer weights
 - [ ] Data
 
@@ -75,10 +75,11 @@ exceeds a threshold.
 | Packing experts for distribution | `scripts/pack_experts.py` (state actors, fp16), `scripts/pack_students.py` (camera students, fp16) |
 | Task instructions (paraphrases) | `specs/*.json` |
 
-**Released expert networks.** The state experts whose closed-loop success rate is at least 0.9 are on
+**Released expert networks.** One state expert per task, 177 tasks over ManiSkill3, Meta-World, RoboDojo, Isaac Lab,
+dm_control, robosuite and Gymnasium-Robotics, is on
 [Hugging Face](https://huggingface.co/wenqqqq/NetScribe/tree/main/experts/state): the actors packed as safetensors,
 with a manifest that records each expert's task (env id, robot, control mode, `--set` overrides), network and
-evaluation. The model card shows how to load them.
+evaluation, and `forward.py`, a numpy implementation of every network type. The model card shows how to load them.
 
 **Closed-loop admission.** Every training script writes one evaluation line per run to `<run>/eval/ent_hold_s0.jsonl` with `success_once`
 (success at any step) and `success_at_end` (success at the last step), the number of episodes `n` and, for aborted runs, `aborted: true`. An expert
