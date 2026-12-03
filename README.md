@@ -11,7 +11,7 @@
 
 <p align="center">
   <sup>1</sup>University of Macau · <sup>2</sup>Qwen Team, Alibaba Group · <sup>3</sup>The University of Hong Kong · <sup>4</sup>The Hong Kong University of Science and Technology (GZ) · <sup>5</sup>Hunan University ·
-  <sup>6</sup>Imperial College London · <sup>7</sup>University of Southern California · <sup>8</sup>City University of Hong Kong (Dongguan) ·
+  <sup>6</sup>Imperial College London · <sup>7</sup>University of Southern California · <sup>8</sup>City University of Hong Kong ·
   <sup>9</sup>Southern University of Science and Technology · <sup>10</sup>The Hong Kong University of Science and Technology ·
   <sup>11</sup>Guangdong Laboratory of Artificial Intelligence and Digital Economy (SZ)
   <br>
